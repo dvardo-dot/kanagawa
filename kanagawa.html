@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Grande Onda de Kanagawa - Duplo Efeito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            /* 1º JEITO: A pintura cobrindo todo o background do site */
+            background-image: url('https://collectionapi.metmuseum.org/api/collection/v1/iiif/56353/140298/main-image');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* Container principal com efeito de vidro fosco */
+        .master-container {
+            max-width: 1100px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(15, 30, 54, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Lado Esquerdo: Exibição focada na arte */
+        .lado-arte {
+            flex: 1.2;
+            overflow: hidden;
+            background-color: #0f1e36;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 2º JEITO: A pintura inserida diretamente como tag de imagem com efeito de zoom */
+        .lado-arte img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .lado-arte:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Lado Direito: Textos e Informações */
+        .lado-texto {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #0f1e36;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f1e36;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .subtitulo {
+            margin-top: 5px;
+            font-style: italic;
+            font-size: 14px;
+            color: #4a5b73;
+        }
+
+        .carimbo-japao {
+            background-color: #bc002d;
+            color: white;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #1e293b;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .detalhes {
+            background-color: rgba(15, 30, 54, 0.07);
+            border-left: 4px solid #bc002d;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .detalhes ul {
+            list-style: none;
+        }
+
+        .detalhes li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #0f1e36;
+        }
+
+        .detalhes li:last-child {
+            margin-bottom: 0;
+        }
+
+        .detalhes strong {
+            color: #bc002d;
+        }
+
+        /* Responsividade para telas menores (Celular) */
+        @media (max-width: 850px) {
+            .master-container {
+                flex-direction: column;
+            }
+            .lado-arte {
+                height: 300px;
+            }
+            .lado-texto {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-container">
+        
+        <!-- MODO 1: Imagem em destaque com efeito hover -->
+        <div class="lado-arte">
+            <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/56353/140298/main-image" alt="Detalhe da Grande Onda de Kanagawa">
+        </div>
+
+        <!-- MODO 2: Conteúdo rodando por cima do fundo "Glassmorphism" -->
+        <div class="lado-texto">
+            <div class="topo">
+                <div>
+                    <h1>A Grande Onda</h1>
+                    <div class="subtitulo">Kanagawa-oki nami ura</div>
+                </div>
+                <div class="carimbo-japao">北斎</div>
+            </div>
+
+            <p>
+                Esta página combina a força visual de <strong>Katsushika Hokusai</strong> de duas maneiras: a xilogravura serve tanto de moldura imersiva em toda a tela quanto de peça central em destaque ao lado.
+            </p>
+
+            <p>
+                Publicada entre 1829 e 1833 no Japão, a obra captura barcos de transporte enfrentando a fúria do mar aberto na Baía de Tóquio, usando o icônico pigmento europeu <strong>Azul da Prússia</strong>.
+            </p>
+
+            <div class="detalhes">
+                <ul>
+                    <li><strong>Artista:</strong> Katsushika Hokusai (1760–1849)</li>
+                    <li><strong>Série:</strong> 36 Vistas do Monte Fuji</li>
+                    <li><strong>Técnica:</strong> Impressão em bloco de madeira</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
